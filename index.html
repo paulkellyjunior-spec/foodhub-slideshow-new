@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Foodhub Discount Guide</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { margin:0; font-family:Arial, sans-serif; background:#111; color:#eee; line-height:1.6; }
+  .wrap { max-width:1000px; margin:0 auto; padding:20px; }
+
+  h1,h2 { color:#fff; }
+  ol { padding-left:20px; }
+
+  /* Slideshow — grid layout */
+  .stage {
+    display: grid;
+    grid-template-rows: auto auto auto;  /* image, caption, thumbs */
+    row-gap: 12px;
+    position: relative;
+    background: #0a0f1f;
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 30px;
+  }
+
+  /* Main image area */
+  .view {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: visible;
+    border-radius: 10px;
+    background: #0a0f1f;
+  }
+
+  /* Show the full image, responsive */
+  .view img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 85vh;   /* never taller than the viewport */
+    object-fit: contain;
+  }
+
+  /* Arrows stay on top of the image */
+  .arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.55);
+    color: #fff;
+    border: none;
+    font-size: 22px;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    cursor: pointer;
+    z-index: 3;
+  }
+  .prev { left: 10px; }
+  .next { right: 10px; }
+
+  /* Caption row */
+  .caption {
+    text-align: center;
+    color: #aaa;
+    min-height: 1.5em;
+  }
+
+  /* Thumbnails row */
+  .thumbs {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 6px 2px 2px;
+    scrollbar-width: thin;
+  }
+  .thumbs::-webkit-scrollbar { height: 8px; }
+  .thumbs::-webkit-scrollbar-thumb { background: rgba(255,255,255,.15); border-radius: 8px; }
+  .thumbs img {
+    width: 84px; height: 84px; object-fit: cover; cursor: pointer;
+    opacity: 0.65; border: 2px solid transparent; border-radius: 8px; flex: 0 0 auto;
+  }
+  .thumbs img.active { opacity: 1; border-color: #4f46e5; }
+
+  /* Smaller screens */
+  @media (max-width: 480px) {
+    .thumbs img { width: 70px; height: 70px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- TOP: Text instructions -->
+  <h1>Foodhub: Create a Discount</h1>
+  <p>This guide shows you how to create a discount in the My Business Hub app.</p>
+
+  <h2>Step-by-step instructions</h2>
+  <ol>
+    <li>Open the <strong>My Business Hub</strong> app.</li>
+    <li>Tap the <strong>hamburger menu (☰)</strong>.</li>
+    <li>Go to <strong>Promotions → Discounts</strong>.</li>
+    <li>Tap the <strong>“+”</strong> to create a new discount.</li>
+    <li>Select <strong>Percent</strong> (or Amount / Item).</li>
+    <li>Enter the <strong>percentage</strong> value.</li>
+    <li>Enter the <strong>minimum order value</strong>.</li>
+    <li>Expand <strong>Advanced Options</strong>.</li>
+    <li>Set an <strong>expiry date</strong> (optional).</li>
+    <li>Set a <strong>time window</strong> (optional).</li>
+    <li>Choose <strong>Discount Type</strong> (Both / Delivery / Pickup).</li>
+    <li>Select <strong>platform</strong>: Both / Website / App.</li>
+    <li>(Optional) Toggle <strong>First-time users only</strong>.</li>
+    <li>Pick the applicable <strong>days</strong>.</li>
+    <li>Tap the <strong>✓</strong> to save.</li>
+  </ol>
+
+  <!-- BOTTOM: Slideshow -->
+  <h2>Visual Guide (Carousel)</h2>
+  <div class="stage">
+    <div class="view">
+      <button class="arrow prev">❮</button>
+      <img id="main" alt="">
+      <button class="arrow next">❯</button>
+    </div>
+
+    <div class="caption">
+      <span id="stepLabel"></span> <span id="capText"></span>
+    </div>
+
+    <div class="thumbs" id="thumbs"></div>
+  </div>
+
+</div>
+
+<script>
+  // Placeholder for missing images
+  function placeholder(step, caption) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400">
+      <rect width="100%" height="100%" fill="#222"/>
+      <text x="50%" y="45%" fill="#eee" font-size="32" text-anchor="middle">Step ${step}</text>
+      <text x="50%" y="60%" fill="#aaa" font-size="16" text-anchor="middle">${caption}</text>
+      <text x="50%" y="80%" fill="#888" font-size="14" text-anchor="middle">Image coming soon</text>
+    </svg>`;
+    return "data:image/svg+xml," + encodeURIComponent(svg);
+  }
+
+  // 15 steps, only 13 images available
+  const slides = [
+    { src:"images/step1.jpeg", caption:"Open hamburger menu (☰)" },
+    { src:"images/step2.jpeg", caption:"Go to Promotions" },
+    { src:"images/step3.jpeg", caption:"Open Discounts" },
+    { src:"images/step4.jpeg", caption:"Tap + to add" },
+    { src:"images/step5.jpeg", caption:"Choose Percent" },
+    { src:"images/step6.jpeg", caption:"Enter percentage" },
+    { src:"images/step7.jpeg", caption:"Enter minimum order" },
+    { src:"images/step8.jpeg", caption:"Expand advanced options" },
+    { src:"images/step9.jpeg", caption:"Pick expiry date" },
+    { src:"images/step10.jpeg", caption:"Set time window" },
+    { src:"images/step11.jpeg", caption:"Choose type (Both/Delivery/Pickup)" },
+    { src:"images/step12.jpeg", caption:"First-time users & days" },
+    { src:"images/step13.jpeg", caption:"Tap ✓ to save" },
+    { src:null, caption:"Review summary" },
+    { src:null, caption:"Confirm discount is live" }
+  ];
+
+  let idx=0;
+  const main=document.getElementById("main");
+  const stepLabel=document.getElementById("stepLabel");
+  const capText=document.getElementById("capText");
+  const thumbs=document.getElementById("thumbs");
+
+  function update(){
+    const s=slides[idx];
+    main.src = s.src || placeholder(idx+1,s.caption);
+    main.alt = `Step ${idx+1}: ${s.caption}`;
+    stepLabel.textContent=`Step ${idx+1}/${slides.length}:`;
+    capText.textContent=s.caption;
+    [...thumbs.children].forEach((t,i)=>t.classList.toggle("active",i===idx));
+  }
+
+  function buildThumbs(){
+    slides.forEach((s,i)=>{
+      const img=document.createElement("img");
+      img.src = s.src || placeholder(i+1,s.caption);
+      img.alt = `Step ${i+1}`;
+      img.addEventListener("click",()=>{idx=i;update();});
+      thumbs.appendChild(img);
+    });
+  }
+
+  document.querySelector(".next").onclick=()=>{idx=(idx+1)%slides.length;update();};
+  document.querySelector(".prev").onclick=()=>{idx=(idx-1+slides.length)%slides.length;update();};
+  document.addEventListener("keydown",e=>{
+    if(e.key==="ArrowRight") idx=(idx+1)%slides.length,update();
+    if(e.key==="ArrowLeft") idx=(idx-1+slides.length)%slides.length,update();
+  });
+
+  buildThumbs();
+  update();
+</script>
+</body>
+</html>
